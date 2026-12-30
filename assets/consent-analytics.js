@@ -85,6 +85,27 @@
     stopAnalytics();
   }
 
+  // A visitor can withdraw consent in another tab, or on a later page before
+  // the Back button restores this one. Analytics has to stop here too.
+  function stopIfWithdrawn() {
+    if (loaded && readConsent() !== "granted") {
+      stopAnalytics();
+    }
+  }
+
+  window.addEventListener("storage", function (event) {
+    // The key is null when all site data is cleared.
+    if (event.key === storageKey || event.key === null) {
+      stopIfWithdrawn();
+    }
+  });
+
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) {
+      stopIfWithdrawn();
+    }
+  });
+
   function setupConsentBanner() {
     var banner = document.getElementById("consent-banner");
     var accept = document.getElementById("consent-accept");
