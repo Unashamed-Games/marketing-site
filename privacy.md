@@ -1,17 +1,18 @@
 ---
 layout: default
-title: Privacy Policy — Unashamed Games
+title: Privacy Policy
+permalink: /privacy
 description: >-
-  Privacy policy for Unashamed Games apps.
+  Privacy policy for Unashamed Games apps and website.
 ---
 
 # Privacy Policy
 
-**Effective Date:** May 20, 2026
+**Effective Date:** December 30, 2026
 
-Unashamed Games ("we," "our," or "us") builds and operates mobile apps.
+Unashamed Games ("we," "our," or "us") builds and operates mobile apps and the website unashamedgames.com.
 
-This Privacy Policy explains what data our apps collect and how that data is used.
+This Privacy Policy explains what data our apps and website collect and how that data is used.
 
 ---
 
@@ -63,7 +64,7 @@ Advertising partners (such as Google AdMob) may process limited data for ad deli
 - App interaction data
 
 You can learn more about how Google uses data here:  
-https://policies.google.com/technologies/ads
+<https://policies.google.com/technologies/ads>
 
 You can manage ad and privacy settings through your device settings.
 
@@ -91,6 +92,20 @@ Where required by law, we provide consent choices before enabling optional analy
 
 ---
 
+## Our Website
+
+This section applies to unashamedgames.com.
+
+**Google Analytics.** If you accept analytics in the site's consent banner, we use Google Analytics to understand how visitors use the site. It sets cookies and processes information such as pages viewed, device and browser type, and approximate location. Google Analytics does not load unless you accept. We do not enable advertising features or ad personalization on the website.
+
+**Your choice.** We store your analytics choice in your browser. You can change it at any time with the "Cookie settings" link in the site footer. If you decline after accepting, we stop Google Analytics and delete its cookies from our site.
+
+**Cloudflare.** Our website is delivered through Cloudflare, which processes technical data such as IP addresses to deliver and protect the site. We also use Cloudflare's web analytics to measure page visits and performance. This runs regardless of your Google Analytics choice.
+
+You can learn more in the [Google Privacy Policy](https://policies.google.com/privacy) and the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/).
+
+---
+
 ## Data Sharing
 
 We do not sell, trade, or rent your personal information.
@@ -99,6 +114,7 @@ We share limited data with third-party providers only for the following purposes
 - Operate and maintain our apps
 - Serve advertisements
 - Measure app performance and app reliability
+- Deliver, protect, and measure use of our website
 
 ---
 
@@ -124,6 +140,7 @@ You can limit data collection by:
 
 - Disabling ad tracking in your device settings
 - Restricting app permissions through your device
+- Declining analytics on our website, or changing your choice through "Cookie settings" in the site footer
 
 ---
 
@@ -137,6 +154,6 @@ We may update this Privacy Policy from time to time. Any changes will be posted 
 
 If you have privacy questions, requests, or concerns, contact us at:
 
-privacy@unashamedgames.com
+[privacy@unashamedgames.com](mailto:privacy@unashamedgames.com)
 
 When you contact us, please include the app name, device type, and a short description of your request so we can respond more quickly.

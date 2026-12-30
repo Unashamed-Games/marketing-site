@@ -1,6 +1,7 @@
 ---
 layout: default
-title: Support — Unashamed Games
+title: Support
+permalink: /support
 description: Get support for Unashamed Games iOS apps.
 ---
 
