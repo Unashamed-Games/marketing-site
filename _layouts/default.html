@@ -51,7 +51,7 @@
       <img class="site-brand-wordmark" src="{{ '/assets/brand/wordmark.webp' | relative_url }}" alt="Unashamed Games" width="1120" height="254" loading="eager" decoding="async">
     </a>
   </header>
-  <main class="site-main{% unless page.url == '/' %} site-main-document{% endunless %}">
+  <main class="site-main{% unless page.url == '/' or page.layout == 'game' %} site-main-document{% endunless %}">
     {{ content }}
   </main>
   <footer class="site-footer">

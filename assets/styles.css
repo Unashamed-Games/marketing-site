@@ -192,6 +192,7 @@ p {
 }
 
 .game-card {
+  position: relative;
   padding: 0.95rem;
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -201,6 +202,92 @@ p {
 .game-card p {
   margin: 0;
   color: var(--muted);
+}
+
+/* Makes the whole home page card open the game's page. */
+.game-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+}
+
+.game-card:has(h3 a):hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-soft);
+}
+
+.game-body {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.game-shot {
+  margin: 0;
+  text-align: center;
+}
+
+.game-shot img {
+  display: block;
+  width: min(100%, 260px);
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+}
+
+.game-shot figcaption {
+  max-width: 34ch;
+  margin: 0.7rem auto 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.game-article {
+  min-width: 0;
+  padding: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.game-article h2 {
+  margin-top: 1.9rem;
+}
+
+.game-article > h2:first-child {
+  margin-top: 0;
+}
+
+.game-article h3 {
+  margin-top: 1.2rem;
+}
+
+.landing .game-article ul,
+.landing .game-article ol {
+  margin: 0 0 0.9rem;
+  padding-left: 1.4rem;
+}
+
+.landing .game-article > :last-child {
+  margin-bottom: 0;
+}
+
+.game-article table {
+  width: 100%;
+  max-width: 26rem;
+  margin: 0.6rem 0 0.9rem;
+  border-collapse: collapse;
+}
+
+.game-article th,
+.game-article td {
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.game-links a {
+  font-weight: 700;
 }
 
 .landing ul {
@@ -319,5 +406,21 @@ p {
 
   .game-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .game-body {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .game-shot {
+    order: 1;
+    position: sticky;
+    top: 1rem;
+  }
+
+  .game-article {
+    padding: 1.4rem;
   }
 }
