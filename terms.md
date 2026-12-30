@@ -8,7 +8,7 @@ description: >-
 
 # Terms of Use
 
-**Effective Date:** May 20, 2026
+**Effective Date:** May 28, 2026
 
 These Terms of Use ("Terms") govern your use of Unashamed Games websites and mobile applications.
 
