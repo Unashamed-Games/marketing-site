@@ -203,6 +203,23 @@ p {
   color: var(--muted);
 }
 
+.landing ul {
+  margin: 0.8rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.landing li + li {
+  margin-top: 0.45rem;
+}
+
+.faq h3 {
+  margin-top: 1rem;
+}
+
+.faq p {
+  margin: 0;
+}
+
 .site-footer {
   width: min(100% - 2rem, var(--content-width));
   margin: 0 auto 1.6rem;
