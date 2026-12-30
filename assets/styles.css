@@ -192,6 +192,7 @@ p {
 }
 
 .game-card {
+  position: relative;
   padding: 0.95rem;
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -201,10 +202,6 @@ p {
 .game-card p {
   margin: 0;
   color: var(--muted);
-}
-
-.game-card:has(h3 a) {
-  position: relative;
 }
 
 /* Makes the whole home page card open the game's page. */
