@@ -1,6 +1,7 @@
 ---
 layout: default
-title: Terms of Use - Unashamed Games
+title: Terms of Use
+permalink: /terms
 description: >-
   Lightweight terms for using Unashamed Games apps and website.
 ---

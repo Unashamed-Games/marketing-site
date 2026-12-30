@@ -1,51 +1,89 @@
 (function () {
+  var measurementId = window.GA_MEASUREMENT_ID;
+  var storageKey = "analytics_consent";
+  var loaded = false;
+
   window.dataLayer = window.dataLayer || [];
   function gtag() {
     window.dataLayer.push(arguments);
   }
   window.gtag = gtag;
 
-  // Consent Mode v2: start denied until the visitor explicitly opts in.
-  gtag("consent", "default", {
-    ad_storage: "denied",
-    analytics_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-    wait_for_update: 500
-  });
-
-  gtag("js", new Date());
-  gtag("config", window.GA_MEASUREMENT_ID);
-
-  window.grantAnalyticsConsent = function () {
-    gtag("consent", "update", {
-      analytics_storage: "granted",
-      ad_user_data: "denied",
-      ad_personalization: "denied",
-      ad_storage: "denied"
-    });
+  function readConsent() {
     try {
-      localStorage.setItem("analytics_consent", "granted");
-    } catch (e) {}
-  };
-
-  window.revokeAnalyticsConsent = function () {
-    gtag("consent", "update", {
-      analytics_storage: "denied",
-      ad_user_data: "denied",
-      ad_personalization: "denied",
-      ad_storage: "denied"
-    });
-    try {
-      localStorage.setItem("analytics_consent", "denied");
-    } catch (e) {}
-  };
-
-  try {
-    if (localStorage.getItem("analytics_consent") === "granted") {
-      window.grantAnalyticsConsent();
+      return localStorage.getItem(storageKey);
+    } catch (e) {
+      return null;
     }
-  } catch (e) {}
+  }
+
+  function saveConsent(value) {
+    try {
+      localStorage.setItem(storageKey, value);
+    } catch (e) {}
+  }
+
+  // Google Analytics is only requested after the visitor opts in, so nothing
+  // is sent to Google before that.
+  function loadAnalytics() {
+    window["ga-disable-" + measurementId] = false;
+
+    if (loaded) {
+      gtag("consent", "update", { analytics_storage: "granted" });
+      return;
+    }
+    loaded = true;
+
+    gtag("consent", "default", {
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      analytics_storage: "granted"
+    });
+    gtag("js", new Date());
+    // The privacy policy promises no advertising features on the website.
+    gtag("config", measurementId, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+
+    var script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
+    document.head.appendChild(script);
+  }
+
+  function deleteAnalyticsCookies() {
+    var labels = location.hostname.split(".");
+    document.cookie.split(";").forEach(function (cookie) {
+      var name = cookie.split("=")[0].trim();
+      if (name !== "_ga" && name.indexOf("_ga_") !== 0) {
+        return;
+      }
+      var expired = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+      document.cookie = expired;
+      // The cookie may be set on this host or any parent domain.
+      for (var i = 0; i < labels.length; i++) {
+        document.cookie = expired + "; domain=" + labels.slice(i).join(".");
+      }
+    });
+  }
+
+  function stopAnalytics() {
+    window["ga-disable-" + measurementId] = true;
+    if (loaded) {
+      gtag("consent", "update", { analytics_storage: "denied" });
+    }
+    deleteAnalyticsCookies();
+  }
+
+  var savedConsent = readConsent();
+  if (savedConsent === "granted") {
+    loadAnalytics();
+  } else {
+    // Also clears cookies left by an earlier visit.
+    stopAnalytics();
+  }
 
   function setupConsentBanner() {
     var banner = document.getElementById("consent-banner");
@@ -57,24 +95,19 @@
       return;
     }
 
-    var savedConsent;
-    try {
-      savedConsent = localStorage.getItem("analytics_consent");
-    } catch (e) {
-      savedConsent = null;
-    }
-
     if (savedConsent !== "granted" && savedConsent !== "denied") {
       banner.hidden = false;
     }
 
     accept.addEventListener("click", function () {
-      window.grantAnalyticsConsent();
+      saveConsent("granted");
+      loadAnalytics();
       banner.hidden = true;
     });
 
     decline.addEventListener("click", function () {
-      window.revokeAnalyticsConsent();
+      saveConsent("denied");
+      stopAnalytics();
       banner.hidden = true;
     });
 

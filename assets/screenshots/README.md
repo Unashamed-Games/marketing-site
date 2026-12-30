@@ -45,8 +45,11 @@ Source: https://developer.apple.com/help/app-store-connect/reference/app-informa
 
 ## Current repo folders
 
-- 1320x2868/: iPhone 6.9-inch portrait asset set.
-- 1206x2622/: iPhone 6.3-inch portrait asset set.
+- iPhone/: iPhone 17 Pro Max simulator captures (6.9-inch set).
+- iPad/: iPad Pro 13-inch simulator captures (13-inch set).
+- This folder's root: iPhone 17 Pro captures (6.3-inch set).
+
+This folder is excluded from the published site. The home page uses resized WebP copies in `assets/games/`.
 
 ## Recommended working convention
 
