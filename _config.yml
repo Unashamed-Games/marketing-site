@@ -16,6 +16,7 @@ plugins:
   - jekyll-sitemap
 
 google_analytics_id: G-7MTF8FSV4X
+app_store_id: 6763943285
 
 defaults:
   - scope:

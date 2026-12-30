@@ -4,6 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   {% seo %}
+  {% if page.url == '/' %}
+    <meta name="apple-itunes-app" content="app-id={{ site.app_store_id }}">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "{{ '/#organization' | absolute_url }}",
+            "name": {{ site.title | jsonify }},
+            "legalName": "Unashamed Games LLC",
+            "url": "{{ '/' | absolute_url }}",
+            "logo": "{{ site.logo | absolute_url }}",
+            "email": "support@unashamedgames.com"
+          },
+          {
+            "@type": "MobileApplication",
+            "name": {{ site.title | jsonify }},
+            "description": {{ page.description | strip | jsonify }},
+            "url": "{{ '/' | absolute_url }}",
+            "image": "{{ '/assets/brand/AppIcon.png' | absolute_url }}",
+            "installUrl": "https://apps.apple.com/us/app/unashamed-games/id{{ site.app_store_id }}",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "iOS 17.0 or later, iPadOS 17.0 or later",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "publisher": { "@id": "{{ '/#organization' | absolute_url }}" }
+          }
+        ]
+      }
+    </script>
+  {% endif %}
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
   <link rel="apple-touch-icon" href="{{ '/assets/brand/apple-touch-icon.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/styles.css' | relative_url }}">
