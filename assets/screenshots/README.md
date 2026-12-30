@@ -49,7 +49,7 @@ Source: https://developer.apple.com/help/app-store-connect/reference/app-informa
 - iPad/: iPad Pro 13-inch simulator captures (13-inch set).
 - This folder's root: iPhone 17 Pro captures (6.3-inch set).
 
-This folder is excluded from the published site. The home page uses resized WebP copies in `assets/games/`.
+This folder is excluded from the published site. The home page and game pages use resized WebP copies in `assets/games/`.
 
 ## Recommended working convention
 

@@ -18,6 +18,7 @@ Unashamed Games creates wholesome, polished iOS games that are free to play, sup
 ## Key Pages
 
 - `/` - Home / app landing page
+- `/solitaire`, `/sudoku`, `/checkers`, `/tic-tac-toe`, `/word-search` - One page per game (`_layouts/game.html`)
 - `/privacy` - Privacy policy
 - `/support` - Support page
 - `/terms` - Terms of use, if needed
@@ -46,5 +47,5 @@ The consent banner and analytics only appear when `JEKYLL_ENV=production` is set
 
 ## Images
 
-- Home page images live in `assets/games/` as 840px-wide WebP files.
+- Home page and game page images live in `assets/games/` as 840px-wide WebP files.
 - `assets/screenshots/` holds the original captures for App Store use and is not published (see `exclude` in `_config.yml`).

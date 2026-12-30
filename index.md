@@ -40,27 +40,27 @@ description: >-
         <img src="/assets/games/welcome.webp" alt="Unashamed Games home screen with a list of five games to choose from" width="840" height="1826" decoding="async">
       </article>
       <article class="game-card" role="listitem">
-        <h3>Tic-Tac-Toe</h3>
+        <h3><a href="/tic-tac-toe">Tic-Tac-Toe</a></h3>
         <p>Fast rounds and clean visuals that are easy to pick up anytime.</p>
         <img src="/assets/games/tic-tac-toe.webp" alt="Tic-Tac-Toe game in progress against a medium-difficulty AI" width="840" height="1826" loading="lazy" decoding="async">
       </article>
       <article class="game-card" role="listitem">
-        <h3>Checkers</h3>
+        <h3><a href="/checkers">Checkers</a></h3>
         <p>Familiar board strategy with captures, kings, and polished controls.</p>
         <img src="/assets/games/checkers.webp" alt="Checkers board mid-game with red and black pieces" width="840" height="1826" loading="lazy" decoding="async">
       </article>
       <article class="game-card" role="listitem">
-        <h3>Solitaire</h3>
+        <h3><a href="/solitaire">Solitaire</a></h3>
         <p>Classic Klondike solitaire, built for focus and quick restarts.</p>
         <img src="/assets/games/solitaire.webp" alt="Klondike Solitaire game in progress with a score of 50" width="840" height="1826" loading="lazy" decoding="async">
       </article>
       <article class="game-card" role="listitem">
-        <h3>Sudoku</h3>
+        <h3><a href="/sudoku">Sudoku</a></h3>
         <p>Fill every row, column, and box without duplicates, at your own pace.</p>
         <img src="/assets/games/sudoku.webp" alt="Medium-difficulty Sudoku puzzle with a number pad below the grid" width="840" height="1826" loading="lazy" decoding="async">
       </article>
       <article class="game-card" role="listitem">
-        <h3>Word Search</h3>
+        <h3><a href="/word-search">Word Search</a></h3>
         <p>Find all the hidden words in a relaxing puzzle grid.</p>
         <img src="/assets/games/word-search.webp" alt="Word Search puzzle with four of ten words found and highlighted" width="840" height="1826" loading="lazy" decoding="async">
       </article>
