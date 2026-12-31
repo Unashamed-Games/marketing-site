@@ -188,9 +188,9 @@ body:has(.consent-banner:not([hidden])) {
   font-size: 1.04rem;
 }
 
-/* Slightly smaller, so a long headline fits on one line on wide screens. */
+/* Sized to keep a long headline on one line on tablets and wider screens. */
 .hero-title-long {
-  font-size: clamp(2rem, 5.8vw, 2.9rem);
+  font-size: clamp(2rem, 4.5vw, 2.9rem);
 }
 
 /* Uses the full width, and avoids a last line of only a word or two. */
