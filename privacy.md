@@ -126,7 +126,7 @@ We share limited data with third-party providers only for the following purposes
 
 We design our games to be appropriate for broad audiences, including family-friendly play contexts.
 
-The Unashamed Games app and this website are not directed to children under the age of 13.
+The Unashamed Games app is not directed to children under the age of 13.
 
 We do not knowingly collect personal information from children. If we become aware that such information has been collected, we will take steps to delete it.
 
