@@ -70,7 +70,7 @@
       </div>
     </section>
   {% endif %}
-  <header class="site-header">
+  <header class="site-header{% if launched %} site-header-dark{% endif %}">
     <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="Unashamed Games home">
       <img class="site-brand-wordmark" src="{{ '/assets/brand/wordmark.webp' | relative_url }}" alt="Unashamed Games" width="1120" height="254" loading="eager" decoding="async">
     </a>

@@ -79,8 +79,8 @@ p {
   z-index: 1001;
   padding: 0.6rem 1rem;
   border-radius: 8px;
-  color: #FFFFFF;
-  background: var(--ink);
+  color: var(--ink);
+  background: #FFFFFF;
 }
 
 .skip-link:focus {
@@ -289,6 +289,34 @@ body:has(.consent-banner:not([hidden])) {
 .site-nav a:hover,
 .site-nav [aria-current] {
   border-bottom-color: var(--flame);
+}
+
+/* A full-width bar. The padding lines its content up with the page. */
+.site-header-dark {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 2rem;
+  width: 100%;
+  padding: 0.9rem max(1rem, (100% - var(--content-width)) / 2);
+  background: var(--ink);
+}
+
+.site-header-dark .site-brand-wordmark {
+  width: 240px;
+}
+
+.site-header-dark .site-nav {
+  margin: 0;
+}
+
+.site-header-dark .site-nav a {
+  color: var(--bone);
+}
+
+.site-header-dark a:focus-visible {
+  outline-color: var(--bone);
 }
 
 .breadcrumbs {
@@ -534,6 +562,14 @@ body:has(.consent-banner:not([hidden])) {
 
   .site-brand-wordmark {
     width: clamp(360px, 50vw, 560px);
+  }
+
+  .site-header-dark {
+    padding-block: 1.1rem;
+  }
+
+  .site-header-dark .site-brand-wordmark {
+    width: 320px;
   }
 
   .site-main {
