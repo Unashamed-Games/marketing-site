@@ -5,6 +5,9 @@ permalink: /sudoku
 description: >-
   Play free Sudoku offline on iPhone and iPad with four difficulty levels and
   notes. Learn the rules and the solving techniques that get you unstuck.
+launch_title: Free Offline Sudoku, Easy to Expert
+launch_description: >-
+  Play free Sudoku offline on iPhone, iPad and Android with four levels and notes. Learn the rules and the techniques that get you unstuck.
 game: Sudoku
 summary: Four levels from Easy to Expert, with notes and undo.
 heading: Sudoku from Easy to Expert

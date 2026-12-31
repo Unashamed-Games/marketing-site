@@ -5,6 +5,9 @@ permalink: /checkers
 description: >-
   Play free Checkers on iPhone and iPad against the computer or a friend, even
   offline. Learn how to move, jump, and king, plus tips to win more games.
+launch_title: Checkers for 1 or 2 Players, Free and Offline
+launch_description: >-
+  Play free Checkers offline on iPhone, iPad and Android against the computer or a friend. Learn how to move, jump, and king, plus tips to win.
 game: Checkers
 summary: Captures and kings against the computer or another player.
 heading: Checkers for one or two players

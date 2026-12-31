@@ -5,6 +5,9 @@ permalink: /word-search
 description: >-
   Play free Word Search puzzles offline on iPhone and iPad. Choose from three
   grid sizes, and learn simple scanning tricks to find hidden words faster.
+launch_title: Word Search Puzzles, Free and Offline
+launch_description: >-
+  Play free Word Search puzzles offline on iPhone, iPad and Android. Choose from three grid sizes, and learn tricks to find hidden words faster.
 game: Word Search
 summary: Three grid sizes with up to 14 hidden words.
 heading: Word Search puzzles in three sizes
@@ -59,4 +62,4 @@ Once you have spotted those, try to find HOTEL, PANEL, MOUNT, and CLAIM. One of 
 - Found words are highlighted in color and crossed off the list.
 - A counter shows how many words you have found.
 - A timer runs as you play, and your finishing time appears at the end.
-- On iPhone the word list sits under the grid. On iPad it can sit beside it.
+- On phones the word list sits under the grid. On tablets it can sit beside it.

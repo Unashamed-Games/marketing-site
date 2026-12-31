@@ -5,6 +5,9 @@ permalink: /tic-tac-toe
 description: >-
   Play free Tic-Tac-Toe on iPhone and iPad against the computer or a friend.
   Learn the best opening moves, how to set up a fork, and how to never lose.
+launch_title: Tic-Tac-Toe for 1 or 2 Players, Free and Offline
+launch_description: >-
+  Play free Tic-Tac-Toe on iPhone, iPad and Android against the computer or a friend. Learn the best openings, how to fork, and how to never lose.
 game: Tic-Tac-Toe
 summary: Quick 3×3 rounds for one or two players.
 heading: Tic-Tac-Toe for one or two players
