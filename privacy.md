@@ -15,7 +15,7 @@ Unashamed Games ("we," "our," or "us") builds and operates mobile apps and the w
 
 This Privacy Policy explains what data the Unashamed Games app and our website collect and how that data is used. In this policy, "our apps" means the Unashamed Games app on every platform where it is available.
 
-An app of ours with its own privacy policy is covered by that policy instead.{% if launched %} Bible Books has its own: see the [Bible Books Privacy Policy](/bible-books-privacy).{% endif %}
+An app of ours with its own privacy policy is covered by that policy instead.{% if launched %} Bible Books has its own: see the [Bible Books Privacy Policy](/bible-books/privacy).{% endif %}
 
 ---
 

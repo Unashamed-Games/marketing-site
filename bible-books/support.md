@@ -1,7 +1,9 @@
 ---
 layout: default
 title: Bible Books Support
-permalink: /bible-books-support
+permalink: /bible-books/support
+section: bible_books
+crumb: Support
 description: Get help with the Bible Books app.
 noindex_before_launch: true
 sitemap: false
@@ -41,4 +43,4 @@ It covers the 66 books of the Protestant Bible, in English. It does not include 
 
 ### Do you collect any information?
 
-No. See the [Bible Books Privacy Policy](/bible-books-privacy).
+No. See the [Bible Books Privacy Policy](/bible-books/privacy).

@@ -4,13 +4,17 @@ developer:
   app_store_url: https://apps.apple.com/us/developer/unashamed-games-llc/id493888069
 classic:
   name: Unashamed Games
+  page_name: Classic Games
+  page_url: /classic-games/
   app_store_slug: unashamed-games
   app_store_id: "6763943285"
   google_play_id: com.unashamedgames.classic
-  icon: /assets/brand/AppIcon.png
+  icon: /assets/brand/classic-games-icon.png
   category: GameApplication
 bible_books:
   name: Bible Books
+  page_name: Bible Books
+  page_url: /bible-books/
   app_store_slug: bible-books
   app_store_id: ""   # from App Store Connect; needed before launch
   google_play_id: com.unashamedgames.biblebooks   # provisional until the first store upload

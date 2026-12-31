@@ -1,7 +1,7 @@
 ---
 layout: game
 title: Word Search Puzzles for iPhone and iPad
-permalink: /word-search
+permalink: /classic-games/word-search
 description: >-
   Play free Word Search puzzles offline on iPhone and iPad. Choose from three
   grid sizes, and learn simple scanning tricks to find hidden words faster.

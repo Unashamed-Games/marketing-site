@@ -14,7 +14,7 @@
   {{ seo }}
   {% if page.noindex_before_launch and launched != true %}<meta name="robots" content="noindex">{% endif %}
   {% if page.url == '/' %}
-    <meta name="apple-itunes-app" content="app-id={{ site.data.apps.classic.app_store_id }}">
+    {% unless launched %}<meta name="apple-itunes-app" content="app-id={{ site.data.apps.classic.app_store_id }}">{% endunless %}
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -27,8 +27,8 @@
             "url": "{{ '/' | absolute_url }}",
             "logo": "{{ site.logo | absolute_url }}",
             "email": "support@unashamedgames.com"
-          },
-          {% include app-jsonld.html app=site.data.apps.classic url="/" description=description %}
+          }{% unless launched %},
+          {% include app-jsonld.html app=site.data.apps.classic url="/" description=description %}{% endunless %}
         ]
       }
     </script>
@@ -61,16 +61,24 @@
     <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="Unashamed Games home">
       <img class="site-brand-wordmark" src="{{ '/assets/brand/wordmark.webp' | relative_url }}" alt="Unashamed Games" width="1120" height="254" loading="eager" decoding="async">
     </a>
+    {% if launched %}
+    <nav class="site-nav" aria-label="Main">
+      {% assign classic = site.data.apps.classic %}{% assign bible = site.data.apps.bible_books %}
+      <a href="{{ classic.page_url | relative_url }}"{% if page.section == 'classic' or page.layout == 'game' %} class="is-current"{% endif %}>{{ classic.page_name }}</a>
+      <a href="{{ bible.page_url | relative_url }}"{% if page.section == 'bible_books' %} class="is-current"{% endif %}>{{ bible.page_name }}</a>
+      <a href="{{ '/support' | relative_url }}"{% if page.url == '/support' %} class="is-current"{% endif %}>Support</a>
+    </nav>
+    {% endif %}
   </header>
   <main class="site-main{% unless page.url == '/' or page.layout == 'game' or page.landing %} site-main-document{% endunless %}">
+    {% if launched and page.section %}{% include breadcrumbs.html section=page.section current=page.crumb %}{% endif %}
+    {% if launched and page.layout == "game" %}{% include breadcrumbs.html section="classic" current=page.game %}{% endif %}
     {{ content }}
   </main>
   <footer class="site-footer">
     <p class="footer-links">
       <a href="{{ '/' | relative_url }}">Home</a>
       <span aria-hidden="true">/</span>
-      {% if launched %}<a href="{{ '/bible-books' | relative_url }}">Bible Books</a>
-      <span aria-hidden="true">/</span>{% endif %}
       <a href="{{ '/support' | relative_url }}">Support</a>
       <span aria-hidden="true">/</span>
       <a href="mailto:support@unashamedgames.com">Contact</a>

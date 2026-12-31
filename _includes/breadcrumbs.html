@@ -1,0 +1,9 @@
+{%- comment -%} Home / app / this page. Parameters: section (a key in _data/apps.yml), current. {%- endcomment -%}
+{%- assign section = site.data.apps[include.section] -%}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="{{ '/' | relative_url }}">Home</a>
+  <span aria-hidden="true">/</span>
+  {% if include.current %}<a href="{{ section.page_url | relative_url }}">{{ section.page_name }}</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">{{ include.current }}</span>{% else %}<span aria-current="page">{{ section.page_name }}</span>{% endif %}
+</nav>

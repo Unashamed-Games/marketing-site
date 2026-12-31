@@ -1,7 +1,9 @@
 ---
 layout: default
 title: Bible Books Privacy Policy
-permalink: /bible-books-privacy
+permalink: /bible-books/privacy
+section: bible_books
+crumb: Privacy
 description: >-
   Privacy policy for the Bible Books app, which collects no data.
 noindex_before_launch: true

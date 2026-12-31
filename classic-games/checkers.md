@@ -1,7 +1,7 @@
 ---
 layout: game
 title: Checkers for 1 or 2 Players on iPhone
-permalink: /checkers
+permalink: /classic-games/checkers
 description: >-
   Play free Checkers on iPhone and iPad against the computer or a friend, even
   offline. Learn how to move, jump, and king, plus tips to win more games.

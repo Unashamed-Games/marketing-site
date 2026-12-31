@@ -1,7 +1,7 @@
 ---
 layout: game
 title: Tic-Tac-Toe for 1 or 2 Players on iPhone
-permalink: /tic-tac-toe
+permalink: /classic-games/tic-tac-toe
 description: >-
   Play free Tic-Tac-Toe on iPhone and iPad against the computer or a friend.
   Learn the best opening moves, how to set up a fork, and how to never lose.

@@ -1,7 +1,7 @@
 ---
 layout: game
 title: Offline Sudoku for iPhone and iPad
-permalink: /sudoku
+permalink: /classic-games/sudoku
 description: >-
   Play free Sudoku offline on iPhone and iPad with four difficulty levels and
   notes. Learn the rules and the solving techniques that get you unstuck.

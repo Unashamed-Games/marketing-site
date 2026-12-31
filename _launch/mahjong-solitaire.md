@@ -1,7 +1,7 @@
 ---
 layout: game
 title: Mahjong Solitaire, Free and Offline
-permalink: /mahjong-solitaire
+permalink: /classic-games/mahjong-solitaire
 description: >-
   Play free Mahjong Solitaire offline on iPhone, iPad and Android. Learn which
   tiles are free, how flowers and seasons match, and how to clear the board.

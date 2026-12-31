@@ -20,7 +20,7 @@ Please include:
 - Screenshots, if helpful
 
 {% if launched %}
-For help with Bible Books, see [Bible Books support](/bible-books-support).
+For help with Bible Books, see [Bible Books support](/bible-books/support).
 {% endif %}
 
 ## Common Questions

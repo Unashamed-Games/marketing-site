@@ -1,7 +1,7 @@
 ---
 layout: game
 title: Chess for 1 or 2 Players, Free and Offline
-permalink: /chess
+permalink: /classic-games/chess
 description: >-
   Play free Chess offline on iPhone, iPad and Android against the computer or a
   friend. Learn how every piece moves, the special rules, and tips for beginners.

@@ -1,7 +1,8 @@
 ---
 layout: default
 title: Bible Books, a Free App to Learn All 66 Books
-permalink: /bible-books
+permalink: /bible-books/
+section: bible_books
 description: >-
   Learn the 66 books of the Bible in short, simple games on iPhone, iPad and
   Android. Free and offline, with no ads, accounts, or purchases.
@@ -71,6 +72,6 @@ image:
     <h3>Which devices does it work on?</h3>
     <p>iPhone and iPad with iOS or iPadOS 17 or later, and Android phones and tablets with Android 8.0 or later.</p>
     <h3>Where can I get help?</h3>
-    <p>Visit <a href="/bible-books-support">Bible Books support</a> or read the <a href="/bible-books-privacy">Bible Books privacy policy</a>.</p>
+    <p>Visit <a href="/bible-books/support">Bible Books support</a> or read the <a href="/bible-books/privacy">Bible Books privacy policy</a>.</p>
   </section>
 </div>

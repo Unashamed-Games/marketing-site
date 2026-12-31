@@ -42,5 +42,6 @@ layout: default
         {% endunless %}
       {% endfor %}
     </ul>
+    {% if launched %}<p><a href="{{ site.data.apps.classic.page_url | relative_url }}">See everything in the app</a></p>{% endif %}
   </section>
 </div>
