@@ -9,7 +9,7 @@
 
   <div class="app-cards">
     <section class="app-card" aria-labelledby="classic-heading">
-      <img class="app-icon" src="{{ classic.icon | relative_url }}" alt="" width="512" height="512" decoding="async">
+      <img class="app-icon" src="{{ classic.icon_small | relative_url }}" alt="" width="224" height="224" decoding="async">
       <h2 id="classic-heading"><a href="{{ classic.page_url | relative_url }}">{{ classic.page_name }}</a></h2>
       <p>Seven favorites in one app, such as Solitaire and Chess.</p>
       <ul>
@@ -25,7 +25,7 @@
     </section>
 
     <section class="app-card" aria-labelledby="bible-books-heading">
-      <img class="app-icon" src="{{ bible.icon | relative_url }}" alt="" width="512" height="512" decoding="async">
+      <img class="app-icon" src="{{ bible.icon_small | relative_url }}" alt="" width="224" height="224" decoding="async">
       <h2 id="bible-books-heading"><a href="{{ bible.page_url | relative_url }}">{{ bible.page_name }}</a></h2>
       <p>Learn all 66 books of the Bible in short, simple games.</p>
       <ul>

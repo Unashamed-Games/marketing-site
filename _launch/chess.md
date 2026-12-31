@@ -9,6 +9,13 @@ game: Chess
 summary: The full rules, against the computer or another player.
 heading: Chess for one or two players
 lede: Play the computer at the level that suits you, or share the board with a friend.
+seo:
+  type: WebPage
+image:
+  path: /assets/brand/classic-games-card.png
+  width: 1200
+  height: 630
+  alt: Classic Games. Solitaire, Sudoku and more in one app.
 ---
 
 ## The goal

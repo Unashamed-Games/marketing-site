@@ -13,11 +13,13 @@ image:
   width: 1200
   height: 630
   alt: Bible Books. Learn all 66, game by game.
+seo:
+  type: WebPage
 ---
 {% assign app = site.data.apps.bible_books %}
 <div class="landing">
   <section class="hero" aria-labelledby="app-heading">
-    <img class="app-icon" src="{{ app.icon }}" alt="" width="512" height="512" decoding="async">
+    <img class="app-icon" src="{{ app.icon_small }}" alt="" width="224" height="224" decoding="async">
     <p class="hero-kicker">Free on iPhone, iPad and Android</p>
     <h1 id="app-heading">Learn all 66 books of the Bible, game by game</h1>
     <p class="hero-lede">Learn their order, where each one belongs, and what each is about. A few books at a time, in short games for all ages.</p>

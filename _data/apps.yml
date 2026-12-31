@@ -10,6 +10,7 @@ classic:
   app_store_id: "6763943285"
   google_play_id: com.unashamedgames.classic
   icon: /assets/brand/classic-games-icon.png
+  icon_small: /assets/brand/classic-games-icon.webp
   category: GameApplication
 bible_books:
   name: Bible Books
@@ -19,4 +20,5 @@ bible_books:
   app_store_id: ""   # from App Store Connect; needed before launch
   google_play_id: com.unashamedgames.biblebooks   # provisional until the first store upload
   icon: /assets/bible-books/icon.png
+  icon_small: /assets/bible-books/icon.webp
   category: EducationalApplication

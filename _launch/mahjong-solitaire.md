@@ -9,6 +9,13 @@ game: Mahjong Solitaire
 summary: Match pairs of free tiles to clear a 144-tile pyramid.
 heading: Mahjong Solitaire with 144 tiles
 lede: Match free tiles two at a time and clear a pyramid four layers high.
+seo:
+  type: WebPage
+image:
+  path: /assets/brand/classic-games-card.png
+  width: 1200
+  height: 630
+  alt: Classic Games. Solitaire, Sudoku and more in one app.
 ---
 
 ## How to play Mahjong Solitaire

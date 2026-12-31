@@ -72,6 +72,34 @@ p {
   margin: 0 0 0.9rem;
 }
 
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 1001;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  color: #FFFFFF;
+  background: var(--ink);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Keeps the cookie banner from hiding the end of the page or the focused link. */
+html:has(.consent-banner:not([hidden])) {
+  scroll-padding-bottom: 11rem;
+}
+
+body:has(.consent-banner:not([hidden])) {
+  padding-bottom: 10rem;
+}
+
 .site-header {
   width: min(100% - 2rem, var(--content-width));
   margin: 0 auto;
@@ -259,7 +287,7 @@ p {
 }
 
 .site-nav a:hover,
-.site-nav .is-current {
+.site-nav [aria-current] {
   border-bottom-color: var(--flame);
 }
 
@@ -270,6 +298,10 @@ p {
   margin-bottom: 0.8rem;
   color: var(--muted);
   font-size: 0.95rem;
+}
+
+.breadcrumbs a {
+  color: inherit;
 }
 
 .app-cards {
@@ -430,6 +462,12 @@ p {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
+}
+
+#cookie-settings-link {
+  color: inherit;
+  display: inline-block;
+  padding: 0.2rem 0;
 }
 
 .footer-links a {

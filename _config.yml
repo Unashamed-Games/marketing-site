@@ -33,6 +33,14 @@ defaults:
         width: 1200
         height: 630
         alt: Unashamed Games
+  - scope:
+      path: classic-games
+    values:
+      image:
+        path: /assets/brand/classic-games-card.png
+        width: 1200
+        height: 630
+        alt: Classic Games. Solitaire, Sudoku and more in one app.
 
 # Repo-only files that should not be published.
 exclude:

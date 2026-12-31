@@ -11,7 +11,10 @@
   {% capture seo %}{% seo %}{% endcapture -%}
   {% if title != page.title %}{% assign seo = seo | replace: page.title, title %}{% endif -%}
   {% if description != page.description %}{% assign seo = seo | replace: page.description, description %}{% endif -%}
+  {% comment %} Pages in _launch/ get a build date, so jekyll-seo-tag treats them as articles. {% endcomment %}
+  {% if page.collection == "launch" %}{% assign seo = seo | replace: 'property="og:type" content="article"', 'property="og:type" content="website"' %}{% endif -%}
   {{ seo }}
+  {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
   {% if page.noindex_before_launch and launched != true %}<meta name="robots" content="noindex">{% endif %}
   {% if page.url == '/' %}
     {% unless launched %}<meta name="apple-itunes-app" content="app-id={{ site.data.apps.classic.app_store_id }}">{% endunless %}
@@ -57,6 +60,16 @@
   {% endif %}
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% if jekyll.environment == "production" and site.google_analytics_id %}
+    <section id="consent-banner" class="consent-banner" aria-label="Cookie consent" hidden>
+      <p>May we use Google Analytics cookies to improve the site? It only loads if you accept. See our <a href="{{ '/privacy' | relative_url }}">Privacy Policy</a>.</p>
+      <div class="consent-actions">
+        <button id="consent-accept" class="consent-accept" type="button">Accept analytics</button>
+        <button id="consent-decline" type="button">Decline</button>
+      </div>
+    </section>
+  {% endif %}
   <header class="site-header">
     <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="Unashamed Games home">
       <img class="site-brand-wordmark" src="{{ '/assets/brand/wordmark.webp' | relative_url }}" alt="Unashamed Games" width="1120" height="254" loading="eager" decoding="async">
@@ -64,13 +77,13 @@
     {% if launched %}
     <nav class="site-nav" aria-label="Main">
       {% assign classic = site.data.apps.classic %}{% assign bible = site.data.apps.bible_books %}
-      <a href="{{ classic.page_url | relative_url }}"{% if page.section == 'classic' or page.layout == 'game' %} class="is-current"{% endif %}>{{ classic.page_name }}</a>
-      <a href="{{ bible.page_url | relative_url }}"{% if page.section == 'bible_books' %} class="is-current"{% endif %}>{{ bible.page_name }}</a>
-      <a href="{{ '/support' | relative_url }}"{% if page.url == '/support' %} class="is-current"{% endif %}>Support</a>
+      <a href="{{ classic.page_url | relative_url }}"{% if page.url == classic.page_url %} aria-current="page"{% elsif page.section == 'classic' or page.layout == 'game' %} aria-current="true"{% endif %}>{{ classic.page_name }}</a>
+      <a href="{{ bible.page_url | relative_url }}"{% if page.url == bible.page_url %} aria-current="page"{% elsif page.section == 'bible_books' %} aria-current="true"{% endif %}>{{ bible.page_name }}</a>
+      <a href="{{ '/support' | relative_url }}"{% if page.url == '/support' %} aria-current="page"{% endif %}>Support</a>
     </nav>
     {% endif %}
   </header>
-  <main class="site-main{% unless page.url == '/' or page.layout == 'game' or page.landing %} site-main-document{% endunless %}">
+  <main id="main" tabindex="-1" class="site-main{% unless page.url == '/' or page.layout == 'game' or page.landing %} site-main-document{% endunless %}">
     {% if launched and page.section %}{% include breadcrumbs.html section=page.section current=page.crumb %}{% endif %}
     {% if launched and page.layout == "game" %}{% include breadcrumbs.html section="classic" current=page.game %}{% endif %}
     {{ content }}
@@ -93,14 +106,5 @@
       <a id="cookie-settings-link" href="#">Cookie settings</a>
     {% endif %}
   </footer>
-  {% if jekyll.environment == "production" and site.google_analytics_id %}
-    <section id="consent-banner" class="consent-banner" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
-      <p>We'd like to use Google Analytics cookies to understand traffic and improve the site. Google Analytics only loads if you accept. See our <a href="{{ '/privacy' | relative_url }}">Privacy Policy</a>.</p>
-      <div class="consent-actions">
-        <button id="consent-accept" class="consent-accept" type="button">Accept analytics</button>
-        <button id="consent-decline" type="button">Decline</button>
-      </div>
-    </section>
-  {% endif %}
 </body>
 </html>
