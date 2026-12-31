@@ -6,14 +6,13 @@ description: >-
   limited respectful ads and an option to remove ads.
 url: https://unashamedgames.com
 baseurl: ""
-logo: /assets/brand/wordmark.png
+logo: /assets/brand/wordmark-black.png
 
 social:
   name: Unashamed Games
 
 plugins:
   - jekyll-seo-tag
-  - jekyll-sitemap
 
 google_analytics_id: G-7MTF8FSV4X
 

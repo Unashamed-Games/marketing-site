@@ -6,7 +6,6 @@ section: bible_books
 crumb: Support
 description: Get help with the Bible Books app.
 noindex_before_launch: true
-sitemap: false
 ---
 
 # Bible Books Support

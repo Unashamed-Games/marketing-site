@@ -1,0 +1,22 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+  Replaces the list from the jekyll-sitemap plugin, which cannot follow the launch switch.
+  Pages marked noindex_before_launch are listed only after launch.
+{%- endcomment -%}
+{%- include launched.html -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for item in site.html_pages -%}
+{%- if item.sitemap == false or item.noindex -%}{%- continue -%}{%- endif -%}
+{%- if item.noindex_before_launch and launched != true -%}{%- continue -%}{%- endif %}
+  <url><loc>{{ item.url | absolute_url }}</loc></url>
+{%- endfor -%}
+{%- if launched -%}
+{%- for item in site.launch %}
+  <url><loc>{{ item.url | absolute_url }}</loc></url>
+{%- endfor -%}
+{%- endif %}
+</urlset>

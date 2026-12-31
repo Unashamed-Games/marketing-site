@@ -7,7 +7,6 @@ crumb: Privacy
 description: >-
   Privacy policy for the Bible Books app, which collects no data.
 noindex_before_launch: true
-sitemap: false
 ---
 
 # Bible Books Privacy Policy
