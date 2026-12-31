@@ -16,7 +16,13 @@ plugins:
   - jekyll-sitemap
 
 google_analytics_id: G-7MTF8FSV4X
-app_store_id: 6763943285
+
+# The launch switch. While output is false, the pages in _launch/ are not
+# published and every other page keeps its wording from before the launch.
+# Set it to true on launch day. See "Launching" in README.md.
+collections:
+  launch:
+    output: false
 
 defaults:
   - scope:

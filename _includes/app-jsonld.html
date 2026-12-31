@@ -1,0 +1,14 @@
+{%- comment -%} schema.org details for one app. Parameters: app, url, description. {%- endcomment -%}
+{%- include launched.html -%}
+{
+  "@type": "MobileApplication",
+  "name": {{ include.app.name | jsonify }},
+  "description": {{ include.description | strip | jsonify }},
+  "url": "{{ include.url | absolute_url }}",
+  "image": "{{ include.app.icon | absolute_url }}",
+  {% if include.app.app_store_id != "" %}"installUrl": "https://apps.apple.com/us/app/{{ include.app.app_store_slug }}/id{{ include.app.app_store_id }}",{% endif %}
+  "applicationCategory": {{ include.app.category | jsonify }},
+  "operatingSystem": "iOS 17.0 or later, iPadOS 17.0 or later{% if launched %}, Android 8.0 or later{% endif %}",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@id": "{{ '/#organization' | absolute_url }}" }
+}

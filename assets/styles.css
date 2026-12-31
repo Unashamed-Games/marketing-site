@@ -166,6 +166,29 @@ p {
   margin-top: 0.35rem;
 }
 
+.store-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.google-play-link {
+  display: inline-flex;
+  align-items: center;
+  height: 53px;
+  padding: 0 1.1rem;
+  border-radius: 8px;
+  color: #FFFFFF;
+  background: #000000;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.google-play-link:hover {
+  background: var(--stone);
+}
+
 .app-store-link {
   display: inline-flex;
   line-height: 0;
@@ -215,6 +238,28 @@ p {
 .game-card:has(h3 a):hover {
   border-color: var(--line-strong);
   box-shadow: var(--shadow-soft);
+}
+
+.app-feature {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.app-feature p:last-child {
+  margin: 0.9rem 0 0;
+}
+
+.app-icon {
+  display: block;
+  margin-bottom: 0.7rem;
+  width: 112px;
+  border-radius: 24px;
+}
+
+.shot-row {
+  display: grid;
+  gap: 1.2rem;
+  margin-top: 1rem;
 }
 
 .game-body {
@@ -408,10 +453,23 @@ p {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .app-feature {
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .shot-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .game-body {
     grid-template-columns: minmax(0, 1fr) 280px;
     align-items: start;
     gap: 1.5rem;
+  }
+
+  .game-body-no-shot {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .game-shot {

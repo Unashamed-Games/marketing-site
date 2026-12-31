@@ -1,0 +1,16 @@
+# Store details for each app. Pages build their download links from these.
+# A store link is left out while its ID is empty.
+classic:
+  name: Unashamed Games
+  app_store_slug: unashamed-games
+  app_store_id: "6763943285"
+  google_play_id: com.unashamedgames.classic
+  icon: /assets/brand/AppIcon.png
+  category: GameApplication
+bible_books:
+  name: Bible Books
+  app_store_slug: bible-books
+  app_store_id: ""   # from App Store Connect; needed before launch
+  google_play_id: com.unashamedgames.biblebooks   # provisional until the first store upload
+  icon: /assets/bible-books/icon.png
+  category: EducationalApplication

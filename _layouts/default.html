@@ -1,11 +1,20 @@
+{%- include launched.html -%}
+{%- assign title = page.title -%}
+{%- assign description = page.description -%}
+{%- if launched and page.launch_title %}{% assign title = page.launch_title %}{% endif -%}
+{%- if launched and page.launch_description %}{% assign description = page.launch_description %}{% endif -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  {% seo %}
+  {% capture seo %}{% seo %}{% endcapture -%}
+  {% if title != page.title %}{% assign seo = seo | replace: page.title, title %}{% endif -%}
+  {% if description != page.description %}{% assign seo = seo | replace: page.description, description %}{% endif -%}
+  {{ seo }}
+  {% if page.noindex_before_launch and launched != true %}<meta name="robots" content="noindex">{% endif %}
   {% if page.url == '/' %}
-    <meta name="apple-itunes-app" content="app-id={{ site.app_store_id }}">
+    <meta name="apple-itunes-app" content="app-id={{ site.data.apps.classic.app_store_id }}">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -19,18 +28,20 @@
             "logo": "{{ site.logo | absolute_url }}",
             "email": "support@unashamedgames.com"
           },
-          {
-            "@type": "MobileApplication",
-            "name": {{ site.title | jsonify }},
-            "description": {{ page.description | strip | jsonify }},
-            "url": "{{ '/' | absolute_url }}",
-            "image": "{{ '/assets/brand/AppIcon.png' | absolute_url }}",
-            "installUrl": "https://apps.apple.com/us/app/unashamed-games/id{{ site.app_store_id }}",
-            "applicationCategory": "GameApplication",
-            "operatingSystem": "iOS 17.0 or later, iPadOS 17.0 or later",
-            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-            "publisher": { "@id": "{{ '/#organization' | absolute_url }}" }
-          }
+          {% include app-jsonld.html app=site.data.apps.classic url="/" description=description %}
+        ]
+      }
+    </script>
+  {% endif %}
+  {% if page.app %}
+    {% assign app = site.data.apps[page.app] %}
+    {% if app.app_store_id != "" %}<meta name="apple-itunes-app" content="app-id={{ app.app_store_id }}">{% endif %}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "Organization", "@id": "{{ '/#organization' | absolute_url }}", "name": {{ site.title | jsonify }}, "url": "{{ '/' | absolute_url }}" },
+          {% include app-jsonld.html app=app url=page.url description=description %}
         ]
       }
     </script>
@@ -51,13 +62,15 @@
       <img class="site-brand-wordmark" src="{{ '/assets/brand/wordmark.webp' | relative_url }}" alt="Unashamed Games" width="1120" height="254" loading="eager" decoding="async">
     </a>
   </header>
-  <main class="site-main{% unless page.url == '/' or page.layout == 'game' %} site-main-document{% endunless %}">
+  <main class="site-main{% unless page.url == '/' or page.layout == 'game' or page.landing %} site-main-document{% endunless %}">
     {{ content }}
   </main>
   <footer class="site-footer">
     <p class="footer-links">
       <a href="{{ '/' | relative_url }}">Home</a>
       <span aria-hidden="true">/</span>
+      {% if launched %}<a href="{{ '/bible-books' | relative_url }}">Bible Books</a>
+      <span aria-hidden="true">/</span>{% endif %}
       <a href="{{ '/support' | relative_url }}">Support</a>
       <span aria-hidden="true">/</span>
       <a href="mailto:support@unashamedgames.com">Contact</a>
