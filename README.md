@@ -22,6 +22,28 @@ Unashamed Games creates wholesome, polished iOS games that are free to play, sup
 - `/privacy` - Privacy policy
 - `/support` - Support page
 - `/terms` - Terms of use, if needed
+- `/bible-books-privacy`, `/bible-books-support` - Bible Books policy and support, needed for its store listings
+- `/chess`, `/mahjong-solitaire`, `/bible-books` - Published at launch (`_launch/`)
+
+Store IDs for each app live in `_data/apps.yml`.
+
+## Launching
+
+`collections.launch.output` in `_config.yml` is the launch switch. While it is `false`, the pages in `_launch/` are not published and the other pages keep their earlier wording. Text that depends on it uses `{% include launched.html %}` and then `{% if launched %}`, or `launch_title` and `launch_description` in the front matter.
+
+Before merging, so that the stores can review the policies:
+
+- [ ] Set the dates in `privacy.md`, `terms.md` and `bible-books-privacy.md`
+
+Before turning the switch on:
+
+- [ ] Every store listing is live
+- [ ] `app_store_id` for Bible Books is filled in, and its `google_play_id` is final. A store with no ID gets no download link
+- [ ] The pictures in `assets/games/` show the new app, Chess and Mahjong Solitaire have a `shot`, and the home page welcome picture is back
+- [ ] The text about pictures on the Sudoku, Word Search, Checkers, Solitaire and Tic-Tac-Toe pages still matches them
+- [ ] Google Play Games is mentioned on the home page, if it is set up
+
+Then set `output: true` and check every download link on the live site.
 
 ## Brand Implementation Notes
 
