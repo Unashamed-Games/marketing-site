@@ -489,11 +489,6 @@ body:has(.consent-banner:not([hidden])) {
   margin: 0;
 }
 
-.gospel > p,
-.landing .gospel ul {
-  max-width: 68ch;
-}
-
 .landing .gospel ul {
   margin: 0 0 1.2rem;
 }
@@ -514,7 +509,6 @@ body:has(.consent-banner:not([hidden])) {
 }
 
 .gospel blockquote {
-  max-width: 62ch;
   margin: 0 0 1.2rem;
   padding-left: 1rem;
   border-left: 4px solid var(--flame);
