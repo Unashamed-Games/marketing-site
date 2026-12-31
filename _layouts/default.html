@@ -80,6 +80,7 @@
       <a href="{{ '/terms' | relative_url }}">Terms</a>
     </p>
     <p>&copy; 2026 Unashamed Games</p>
+    {% if launched %}<p>Google Play and the Google Play logo are trademarks of Google LLC.</p>{% endif %}
     {% if jekyll.environment == "production" and site.google_analytics_id %}
       <a id="cookie-settings-link" href="#">Cookie settings</a>
     {% endif %}

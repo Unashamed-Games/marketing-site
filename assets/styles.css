@@ -170,23 +170,26 @@ p {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.7rem;
+  gap: 13px;
 }
 
+/* Google's file has 13px of clear space around the badge at this size. */
 .google-play-link {
   display: inline-flex;
-  align-items: center;
-  height: 53px;
-  padding: 0 1.1rem;
-  border-radius: 8px;
-  color: #FFFFFF;
-  background: #000000;
-  font-weight: 700;
-  text-decoration: none;
+  margin: -13px;
+  line-height: 0;
 }
 
-.google-play-link:hover {
-  background: var(--stone);
+.google-play-link:hover,
+.google-play-link:focus-visible {
+  filter: brightness(1.03);
+}
+
+.google-play-badge {
+  width: 204px;
+  max-width: none;
+  height: auto;
+  display: block;
 }
 
 .app-store-link {
