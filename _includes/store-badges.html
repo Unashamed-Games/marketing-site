@@ -2,9 +2,13 @@
 {%- include launched.html -%}
 <div class="store-badges">
   {%- if include.app.app_store_id != "" %}
+    {%- capture app_store_url %}https://apps.apple.com/us/app/{{ include.app.app_store_slug }}/id{{ include.app.app_store_id }}{% endcapture %}
+  {%- else %}
+    {%- assign app_store_url = site.data.apps.developer.app_store_url %}
+  {%- endif %}
   <a
     class="app-store-link"
-    href="https://apps.apple.com/us/app/{{ include.app.app_store_slug }}/id{{ include.app.app_store_id }}"
+    href="{{ app_store_url }}"
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Download {{ include.app.name }} on the App Store"
@@ -18,7 +22,6 @@
       decoding="async"
     >
   </a>
-  {%- endif %}
   {%- if launched and include.app.google_play_id %}
   <a
     class="google-play-link"

@@ -38,7 +38,7 @@ Before merging, so that the stores can review the policies:
 Before turning the switch on:
 
 - [ ] Every store listing is live
-- [ ] `app_store_id` for Bible Books is filled in, and its `google_play_id` is final. A store with no ID gets no download link
+- [ ] `app_store_id` for Bible Books is filled in, and its `google_play_id` is final. Until then, its App Store button opens the developer page
 - [ ] The pictures in `assets/games/` show the new app, Chess and Mahjong Solitaire have a `shot`, and the home page welcome picture is back
 - [ ] The text about pictures on the Sudoku, Word Search, Checkers, Solitaire and Tic-Tac-Toe pages still matches them
 - [ ] Google Play Games is mentioned on the home page, if it is set up

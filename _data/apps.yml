@@ -1,5 +1,7 @@
 # Store details for each app. Pages build their download links from these.
-# A store link is left out while its ID is empty.
+# While app_store_id is empty, the App Store button opens the developer page.
+developer:
+  app_store_url: https://apps.apple.com/us/developer/unashamed-games-llc/id493888069
 classic:
   name: Unashamed Games
   app_store_slug: unashamed-games

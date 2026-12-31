@@ -26,7 +26,7 @@ launch_description: >-
   <section class="app-feature" aria-labelledby="bible-books-heading">
     <img class="app-icon" src="{{ site.data.apps.bible_books.icon }}" alt="" width="512" height="512" loading="lazy" decoding="async">
     <div>
-      <h2 id="bible-books-heading">New: Bible Books</h2>
+      <h2 id="bible-books-heading">Bible Books</h2>
       <p>Learn all 66 books of the Bible in short, simple games. It is free and works offline, with no ads, accounts, or purchases.</p>
       {% include store-badges.html app=site.data.apps.bible_books %}
       <p><a href="/bible-books">See how Bible Books works</a></p>
