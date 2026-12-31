@@ -1,0 +1,43 @@
+{%- comment -%} Download links for one app: include store-badges.html app=site.data.apps.classic {%- endcomment -%}
+{%- include launched.html -%}
+<div class="store-badges">
+  {%- if include.app.app_store_id != "" %}
+    {%- capture app_store_url %}https://apps.apple.com/us/app/{{ include.app.app_store_slug }}/id{{ include.app.app_store_id }}{% endcapture %}
+  {%- else %}
+    {%- assign app_store_url = site.data.apps.developer.app_store_url %}
+  {%- endif %}
+  <a
+    class="app-store-link"
+    href="{{ app_store_url }}"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Download {{ include.app.name }} on the App Store"
+  >
+    <img
+      class="app-store-badge"
+      src="{{ '/assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg' | relative_url }}"
+      alt="Download on the App Store"
+      width="160"
+      height="53"
+      decoding="async"
+    >
+  </a>
+  {%- if launched and include.app.google_play_id %}
+  <a
+    class="google-play-link"
+    href="https://play.google.com/store/apps/details?id={{ include.app.google_play_id }}"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Get {{ include.app.name }} on Google Play"
+  >
+    <img
+      class="google-play-badge"
+      src="{{ '/assets/en_badge_web_generic.png' | relative_url }}"
+      alt="Get it on Google Play"
+      width="204"
+      height="79"
+      decoding="async"
+    >
+  </a>
+  {%- endif %}
+</div>

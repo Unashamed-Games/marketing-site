@@ -1,0 +1,82 @@
+{%- comment -%} The home page after launch: mission, one card for each app, shared questions, and the gospel. {%- endcomment -%}
+{%- assign classic = site.data.apps.classic -%}
+{%- assign bible = site.data.apps.bible_books -%}
+<div class="landing">
+  <section class="hero" aria-labelledby="mission-heading">
+    <h1 id="mission-heading">Wholesome games, made with conviction</h1>
+    <p class="hero-lede">We make polished, family-friendly games that are free to play and respectful of your time. Some are classics you already know. Others help you learn something that lasts.</p>
+  </section>
+
+  <div class="app-cards">
+    <section class="app-card" aria-labelledby="classic-heading">
+      <img class="app-icon" src="{{ classic.icon_small | relative_url }}" alt="" width="224" height="224" decoding="async">
+      <h2 id="classic-heading"><a href="{{ classic.page_url | relative_url }}">{{ classic.page_name }}</a></h2>
+      <p>Seven favorites in one app: Solitaire, Mahjong Solitaire, Chess, Checkers, Sudoku, Word Search, and Tic-Tac-Toe.</p>
+      <div class="app-card-shots">
+        <img src="{{ '/assets/home/sudoku.webp' | relative_url }}" alt="Medium-difficulty Sudoku puzzle in Classic Games" width="480" height="640" decoding="async">
+        <img src="{{ '/assets/home/checkers.webp' | relative_url }}" alt="Checkers game in progress, with red and black pieces" width="480" height="640" decoding="async">
+      </div>
+      <ul>
+        <li>Play the computer, a friend, or solo</li>
+        <li>Works offline</li>
+        <li>Limited ads, with an option to remove them</li>
+      </ul>
+      <div class="app-card-actions">
+        <p class="app-card-note">In the app stores as <strong>{{ classic.name }}</strong></p>
+        {% include store-badges.html app=classic %}
+        <a class="app-card-more" href="{{ classic.page_url | relative_url }}">See all seven games</a>
+      </div>
+    </section>
+
+    <section class="app-card" aria-labelledby="bible-books-heading">
+      <img class="app-icon" src="{{ bible.icon_small | relative_url }}" alt="" width="224" height="224" decoding="async">
+      <h2 id="bible-books-heading"><a href="{{ bible.page_url | relative_url }}">{{ bible.page_name }}</a></h2>
+      <p>Learn all 66 books of the Bible in short, simple games.</p>
+      <div class="app-card-shots">
+        <img src="{{ '/assets/home/ordering.webp' | relative_url }}" alt="Ordering game asking where 2 Corinthians goes" width="480" height="640" loading="lazy" decoding="async">
+        <img src="{{ '/assets/home/matching.webp' | relative_url }}" alt="Matching game showing a correct answer and facts about 2 Corinthians" width="480" height="640" loading="lazy" decoding="async">
+      </div>
+      <ul>
+        <li>Learn their order, groups, and themes</li>
+        <li>Works offline</li>
+        <li>No ads, accounts, or purchases</li>
+      </ul>
+      <div class="app-card-actions">
+        <p class="app-card-note">In the app stores as <strong>{{ bible.name }}</strong></p>
+        {% include store-badges.html app=bible %}
+        <a class="app-card-more" href="{{ bible.page_url | relative_url }}">See how Bible Books works</a>
+      </div>
+    </section>
+  </div>
+
+  <section class="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Common questions</h2>
+    <h3>Are the apps free?</h3>
+    <p>Yes, both are free to download and play. Classic Games shows limited ads, which you can remove with an optional purchase. Bible Books has no ads or purchases.</p>
+    <h3>Can I play offline?</h3>
+    <p>Yes. Both apps work without an internet connection.</p>
+    <h3>Which devices do they work on?</h3>
+    <p>iPhone and iPad with iOS or iPadOS 17 or later, and Android phones and tablets with Android 8.0 or later.</p>
+    <h3>What data do the apps collect?</h3>
+    <p>Bible Books collects none. Classic Games uses services for ads, analytics, and crash reports. Read the <a href="/privacy">Classic Games privacy policy</a> or the <a href="/bible-books/privacy">Bible Books privacy policy</a>.</p>
+    <h3>Where can I get help?</h3>
+    <p>Visit our <a href="/support">support page</a>.</p>
+  </section>
+
+  <section class="gospel" aria-labelledby="gospel-heading">
+    <h2 id="gospel-heading">The good news we’re unashamed of</h2>
+    <p>We are unashamed of the gospel, the good news about Jesus Christ. Here it is in short:</p>
+    <ul>
+      <li><strong>God made us and loves us.</strong> He created us in his image, to know him. <span class="verse-ref">Genesis 1:27</span></li>
+      <li><strong>We have all sinned.</strong> Our sin separates us from God, and we cannot fix that ourselves. <span class="verse-ref">Romans 3:23, Isaiah 59:2</span></li>
+      <li><strong>Jesus died for us and rose again.</strong> God’s Son took the punishment for our sins, then rose from the dead. <span class="verse-ref">1 Corinthians 15:3–4</span></li>
+      <li><strong>Salvation is a gift.</strong> We receive it by God’s grace through faith in Jesus, not by being good enough. <span class="verse-ref">Ephesians 2:8–9</span></li>
+    </ul>
+    <blockquote>
+      <p>“… whoever believes in him shall not perish but have eternal life.”</p>
+      <footer>John 3:16, NIV</footer>
+    </blockquote>
+    <p>Anyone who turns from sin and trusts in Jesus is forgiven and has eternal life. To learn more, start by reading the Gospel of John.</p>
+    <p class="scripture-credit">Scripture quotation from the Holy Bible, New International Version®, NIV® Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.® Used by permission. All rights reserved worldwide.</p>
+  </section>
+</div>

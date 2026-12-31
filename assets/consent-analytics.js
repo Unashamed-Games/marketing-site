@@ -120,22 +120,36 @@
       banner.hidden = false;
     }
 
+    var openedFromSettings = false;
+
+    // Hiding the banner would drop keyboard focus, so move it somewhere useful.
+    function closeBanner() {
+      var target = openedFromSettings ? settingsLink : document.getElementById("main");
+      var hadFocus = banner.contains(document.activeElement);
+      banner.hidden = true;
+      if (hadFocus && target) {
+        target.focus({ preventScroll: !openedFromSettings });
+      }
+      openedFromSettings = false;
+    }
+
     accept.addEventListener("click", function () {
       saveConsent("granted");
       loadAnalytics();
-      banner.hidden = true;
+      closeBanner();
     });
 
     decline.addEventListener("click", function () {
       saveConsent("denied");
       stopAnalytics();
-      banner.hidden = true;
+      closeBanner();
     });
 
     if (settingsLink) {
       settingsLink.addEventListener("click", function (event) {
         event.preventDefault();
         banner.hidden = false;
+        openedFromSettings = true;
         accept.focus();
       });
     }

@@ -1,10 +1,13 @@
 ---
 layout: game
 title: Klondike Solitaire for iPhone and iPad
-permalink: /solitaire
+permalink: /classic-games/solitaire
 description: >-
   Play free Klondike Solitaire offline on iPhone and iPad. Choose Draw 1 or
   Draw 3 and your scoring style, then learn the rules and tips to win more.
+launch_title: Klondike Solitaire, Free and Offline
+launch_description: >-
+  Play free Klondike Solitaire offline on iPhone, iPad and Android. Choose Draw 1 or Draw 3 and your scoring style, then learn tips to win more.
 game: Solitaire
 summary: Klondike with Draw 1 or Draw 3 and three ways to score.
 heading: Klondike Solitaire, Draw 1 or Draw 3

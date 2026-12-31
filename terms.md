@@ -8,7 +8,7 @@ description: >-
 
 # Terms of Use
 
-**Effective Date:** May 28, 2026
+**Effective Date:** December 31, 2026
 
 These Terms of Use ("Terms") govern your use of Unashamed Games websites and mobile applications.
 
@@ -26,9 +26,9 @@ You agree not to:
 
 ## In-App Purchases
 
-Our app may offer an optional in-app purchase to remove ads.
+The Unashamed Games app may offer an optional in-app purchase to remove ads.
 
-All purchases, billing, refunds, and subscription management (if applicable in the future) are handled by Apple through your App Store account and are subject to Apple's terms and policies.
+All purchases, billing, refunds, and subscription management (if applicable in the future) are handled by the store you downloaded the app from, either Apple's App Store or Google Play, and are subject to that store's terms and policies.
 
 ## Service Availability
 
@@ -36,18 +36,19 @@ We aim to provide a stable experience, but we do not guarantee uninterrupted or 
 
 ## Third-Party Services
 
-Our app may rely on third-party services, including:
+Our apps may rely on third-party services, including:
 
 - Google AdMob (for ads)
-- Apple Game Center (for platform features)
+- Google Firebase (for analytics, crash reports, and app settings)
+- Apple Game Center or Google Play Games (for platform features)
 
-Ads are served in non-personalized mode.
+Not every app uses every service. Ads are served in non-personalized mode.
 
 These services operate under their own terms and privacy practices.
 
 ## Privacy
 
-Please review our [Privacy Policy](privacy), which explains how data may be collected and used.
+Please review our [Privacy Policy](privacy), which explains how data may be collected and used. An app with its own privacy policy is covered by that policy instead.
 
 ## Changes to These Terms
 

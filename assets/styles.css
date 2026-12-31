@@ -24,6 +24,7 @@ body {
     var(--bone);
   font-family: "Inter", "Source Sans 3", "Segoe UI", sans-serif;
   line-height: 1.62;
+  overflow-wrap: break-word; /* long links and very large text wrap instead of being cut off */
 }
 
 img {
@@ -70,6 +71,34 @@ h3 {
 
 p {
   margin: 0 0 0.9rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 1001;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  color: var(--ink);
+  background: #FFFFFF;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Keeps the cookie banner from hiding the end of the page or the focused link. */
+html:has(.consent-banner:not([hidden])) {
+  scroll-padding-bottom: 11rem;
+}
+
+body:has(.consent-banner:not([hidden])) {
+  padding-bottom: 10rem;
 }
 
 .site-header {
@@ -154,9 +183,20 @@ p {
 }
 
 .hero-lede {
-  max-width: 58ch;
+  max-width: 74ch;
   color: var(--ink);
   font-size: 1.04rem;
+}
+
+/* Sized to keep a long headline on one line on tablets and wider screens. */
+.hero-title-long {
+  font-size: clamp(2rem, 4.5vw, 2.9rem);
+}
+
+/* Uses the full width, and avoids a last line of only a word or two. */
+.hero-lede-wide {
+  max-width: none;
+  text-wrap: pretty;
 }
 
 .hero-actions {
@@ -164,6 +204,32 @@ p {
   flex-wrap: wrap;
   gap: 0.7rem;
   margin-top: 0.35rem;
+}
+
+.store-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 13px;
+}
+
+/* Google's file has 13px of clear space around the badge at this size. */
+.google-play-link {
+  display: inline-flex;
+  margin: -13px;
+  line-height: 0;
+}
+
+.google-play-link:hover,
+.google-play-link:focus-visible {
+  filter: brightness(1.03);
+}
+
+.google-play-badge {
+  width: 204px;
+  max-width: none;
+  height: auto;
+  display: block;
 }
 
 .app-store-link {
@@ -215,6 +281,133 @@ p {
 .game-card:has(h3 a):hover {
   border-color: var(--line-strong);
   box-shadow: var(--shadow-soft);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.3rem;
+  margin: 0.8rem 0 0.9rem;
+}
+
+.site-nav a {
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav [aria-current] {
+  border-bottom-color: var(--flame);
+}
+
+/* A full-width bar. The padding lines its content up with the page. */
+.site-header-dark {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 2rem;
+  width: 100%;
+  padding: 0.9rem max(1rem, (100% - var(--content-width)) / 2);
+  background: var(--ink);
+}
+
+.site-header-dark .site-brand-wordmark {
+  width: 240px;
+}
+
+.site-header-dark .site-nav {
+  margin: 0;
+}
+
+.site-header-dark .site-nav a {
+  color: var(--bone);
+}
+
+.site-header-dark a:focus-visible {
+  outline-color: var(--bone);
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.8rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.breadcrumbs a {
+  color: inherit;
+}
+
+.app-cards {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.app-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-card h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-card h2 a:hover {
+  text-decoration: underline;
+}
+
+.app-card-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 0.2rem 0 1.1rem;
+}
+
+.app-card-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.landing .app-card ul {
+  margin: 0 0 1.1rem;
+}
+
+.app-card-actions {
+  margin-top: auto;
+}
+
+.app-card-note {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.app-card-more {
+  display: inline-block;
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+.app-icon {
+  display: block;
+  margin-bottom: 0.7rem;
+  width: 112px;
+  border-radius: 24px;
+}
+
+.shot-row {
+  display: grid;
+  gap: 1.2rem;
+  margin-top: 1rem;
 }
 
 .game-body {
@@ -281,7 +474,7 @@ p {
 
 .game-article th,
 .game-article td {
-  padding: 0.5rem 0.6rem;
+  padding: 0.5rem min(0.6rem, 2.5vw);
   border-bottom: 1px solid var(--line);
   text-align: left;
 }
@@ -307,6 +500,41 @@ p {
   margin: 0;
 }
 
+.landing .gospel ul {
+  margin: 0 0 1.2rem;
+}
+
+.gospel > p:last-child {
+  margin-bottom: 0;
+}
+
+.gospel .scripture-credit {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.verse-ref {
+  display: block;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.gospel blockquote {
+  margin: 0 0 1.2rem;
+  padding-left: 1rem;
+  border-left: 4px solid var(--flame);
+}
+
+.gospel blockquote p {
+  margin: 0 0 0.3rem;
+  font-size: 1.1rem;
+}
+
+.gospel blockquote footer {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
 .site-footer {
   width: min(100% - 2rem, var(--content-width));
   margin: 0 auto 1.6rem;
@@ -324,6 +552,12 @@ p {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
+}
+
+#cookie-settings-link {
+  color: inherit;
+  display: inline-block;
+  padding: 0.2rem 0;
 }
 
 .footer-links a {
@@ -392,6 +626,14 @@ p {
     width: clamp(360px, 50vw, 560px);
   }
 
+  .site-header-dark {
+    padding-block: 1.1rem;
+  }
+
+  .site-header-dark .site-brand-wordmark {
+    width: 320px;
+  }
+
   .site-main {
     padding-top: 1.25rem;
   }
@@ -408,10 +650,33 @@ p {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .app-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  /* Both cards share the same six rows, so their pictures and buttons line up. */
+  @supports (grid-template-rows: subgrid) {
+    .app-card {
+      display: grid;
+      grid-row: span 6;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+  }
+
+  .shot-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .game-body {
     grid-template-columns: minmax(0, 1fr) 280px;
     align-items: start;
     gap: 1.5rem;
+  }
+
+  .game-body-no-shot {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .game-shot {

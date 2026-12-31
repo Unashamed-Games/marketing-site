@@ -1,41 +1,47 @@
 ---
 layout: default
 ---
+{% include launched.html -%}
 <div class="landing game-page">
   <section class="hero" aria-labelledby="game-heading">
-    <p class="hero-kicker">Free on iPhone and iPad</p>
+    <p class="hero-kicker">Free on {% if launched %}iPhone, iPad and Android{% else %}iPhone and iPad{% endif %}</p>
     <h1 id="game-heading">{{ page.heading }}</h1>
     <p class="hero-lede">{{ page.lede }}</p>
     <div class="hero-actions">
-      {% include app-store-badge.html %}
+      {% include store-badges.html app=site.data.apps.classic %}
     </div>
   </section>
 
-  <div class="game-body">
+  <div class="game-body{% unless page.shot %} game-body-no-shot{% endunless %}">
+    {% if page.shot %}
     <figure class="game-shot">
       <img src="{{ page.shot | relative_url }}" alt="{{ page.shot_alt | escape }}" width="840" height="1826" decoding="async">
       <figcaption>{{ page.shot_caption }}</figcaption>
     </figure>
+    {% endif %}
     <article class="game-article">
       {{ content }}
     </article>
   </div>
 
   <section aria-labelledby="download-heading">
-    <h2 id="download-heading">Get {{ page.game }} on your iPhone or iPad</h2>
-    <p>{{ page.game }} comes with four other classic games in the free, family-friendly Unashamed Games app. It works offline and needs iOS or iPadOS 17 or later. Ads are limited, and an optional purchase removes them.</p>
-    {% include app-store-badge.html %}
+    <h2 id="download-heading">Get {{ page.game }} on your {% if launched %}phone or tablet{% else %}iPhone or iPad{% endif %}</h2>
+    <p>{{ page.game }} comes with {% if launched %}six{% else %}four{% endif %} other classic games in the free, family-friendly Unashamed Games app. It works offline and needs iOS or iPadOS 17 or later{% if launched %}, or Android 8.0 or later{% endif %}. Ads are limited, and an optional purchase removes them.</p>
+    {% include store-badges.html app=site.data.apps.classic %}
   </section>
 
   <section aria-labelledby="more-games-heading">
     <h2 id="more-games-heading">More games in the app</h2>
     <ul class="game-links">
-      {% assign games = site.pages | where: "layout", "game" | sort: "game" %}
+      {% assign games = site.pages %}
+      {% if launched %}{% assign games = games | concat: site.launch %}{% endif %}
+      {% assign games = games | where: "layout", "game" | sort: "game" %}
       {% for other in games %}
         {% unless other.url == page.url %}
           <li><a href="{{ other.url | relative_url }}">{{ other.game }}</a>: {{ other.summary }}</li>
         {% endunless %}
       {% endfor %}
     </ul>
+    {% if launched %}<p><a href="{{ site.data.apps.classic.page_url | relative_url }}">See everything in the app</a></p>{% endif %}
   </section>
 </div>

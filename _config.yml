@@ -6,17 +6,22 @@ description: >-
   limited respectful ads and an option to remove ads.
 url: https://unashamedgames.com
 baseurl: ""
-logo: /assets/brand/wordmark.png
+logo: /assets/brand/wordmark-black.png
 
 social:
   name: Unashamed Games
 
 plugins:
   - jekyll-seo-tag
-  - jekyll-sitemap
 
 google_analytics_id: G-7MTF8FSV4X
-app_store_id: 6763943285
+
+# The launch switch. While output is false, the pages in _launch/ are not
+# published and every other page keeps its wording from before the launch.
+# Set it to true on launch day. See "Launching" in README.md.
+collections:
+  launch:
+    output: false
 
 defaults:
   - scope:
@@ -27,6 +32,14 @@ defaults:
         width: 1200
         height: 630
         alt: Unashamed Games
+  - scope:
+      path: classic-games
+    values:
+      image:
+        path: /assets/brand/classic-games-card.png
+        width: 1200
+        height: 630
+        alt: Classic Games. Solitaire, Sudoku and more in one app.
 
 # Repo-only files that should not be published.
 exclude:

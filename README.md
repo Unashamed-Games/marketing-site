@@ -18,10 +18,35 @@ Unashamed Games creates wholesome, polished iOS games that are free to play, sup
 ## Key Pages
 
 - `/` - Home / app landing page
-- `/solitaire`, `/sudoku`, `/checkers`, `/tic-tac-toe`, `/word-search` - One page per game (`_layouts/game.html`)
+- `/classic-games/solitaire` and the other games in `classic-games/` - One page per game (`_layouts/game.html`). `redirects/` sends their old addresses here
 - `/privacy` - Privacy policy
 - `/support` - Support page
 - `/terms` - Terms of use, if needed
+- `/bible-books/privacy`, `/bible-books/support` - Bible Books policy and support, needed for its store listings
+- `/classic-games/`, `/bible-books/`, and the Chess and Mahjong Solitaire pages - Published at launch (`_launch/`)
+
+The site is Home, then a page for each app, then that app's own pages. Before launch, the home page shows `_includes/classic-games.html`. After launch it shows `_includes/home.html`, and the classic games move to `/classic-games/`.
+
+Store IDs for each app live in `_data/apps.yml`.
+
+## Launching
+
+`collections.launch.output` in `_config.yml` is the launch switch. While it is `false`, the pages in `_launch/` are not published and the other pages keep their earlier wording. Text that depends on it uses `{% include launched.html %}` and then `{% if launched %}`, or `launch_title` and `launch_description` in the front matter.
+
+Before merging, so that the stores can review the policies:
+
+- [ ] Set the dates in `privacy.md`, `terms.md` and `bible-books/privacy.md`
+
+Before turning the switch on:
+
+- [ ] Every store listing is live
+- [ ] Biblica has confirmed that the home page may quote the NIV, and that the credit line is right (biblica.com/permissions)
+- [ ] `app_store_id` for Bible Books is filled in, and its `google_play_id` is final. Until then, its App Store button opens the developer page
+- [ ] The pictures in `assets/games/` show the new app, Chess and Mahjong Solitaire have a `shot`, and the welcome picture is back on the classic games page
+- [ ] The text about pictures on the Sudoku, Word Search, Checkers, Solitaire and Tic-Tac-Toe pages still matches them
+- [ ] Google Play Games is mentioned on the classic games page, if it is set up
+
+Then set `output: true` and check every download link on the live site.
 
 ## Brand Implementation Notes
 

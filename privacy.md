@@ -3,16 +3,19 @@ layout: default
 title: Privacy Policy
 permalink: /privacy
 description: >-
-  Privacy policy for Unashamed Games apps and website.
+  Privacy policy for the Unashamed Games app and website.
 ---
+{% include launched.html %}
 
 # Privacy Policy
 
-**Effective Date:** December 30, 2026
+**Effective Date:** December 31, 2026
 
 Unashamed Games ("we," "our," or "us") builds and operates mobile apps and the website unashamedgames.com.
 
-This Privacy Policy explains what data our apps and website collect and how that data is used.
+This Privacy Policy explains what data the Unashamed Games app and our website collect and how that data is used. In this policy, "our apps" means the Unashamed Games app on every platform where it is available.
+
+An app of ours with its own privacy policy is covered by that policy instead.{% if launched %} Bible Books has its own: see the [Bible Books Privacy Policy](/bible-books/privacy).{% endif %}
 
 ---
 
@@ -41,8 +44,9 @@ We do not ask for your name, email address, or similar directly identifying info
 Our apps may use third-party platform and infrastructure services, including:
 
 - Google AdMob (advertising)
-- Apple Game Center (leaderboards, achievements, and related platform features)
-- Apple In-App Purchases (for optional purchases, such as ad removal)
+- Google Firebase (analytics, crash reports, and remote app settings)
+- Apple Game Center or Google Play Games (leaderboards, achievements, and related platform features)
+- Apple In-App Purchases or Google Play Billing (for optional purchases, such as ad removal)
 
 These providers process data according to their own privacy terms and policies.
 
@@ -70,17 +74,17 @@ You can manage ad and privacy settings through your device settings.
 
 ---
 
-## Game Center and In-App Purchases
+## Game Services and In-App Purchases
 
-If you use Game Center features, Apple may process data needed to provide those services (for example, leaderboard and achievement activity).
+If you use Apple Game Center or Google Play Games features, Apple or Google may process data needed to provide those services (for example, leaderboard and achievement activity).
 
-If you make an in-app purchase, payment processing, billing, and account-level purchase management are handled by Apple through your App Store account.
+If you make an in-app purchase, payment processing, billing, and account-level purchase management are handled by the store you downloaded the app from: Apple through your App Store account, or Google through your Google Play account.
 
 ---
 
 ## Crash and Diagnostic Data
 
-We may collect crash and diagnostic data to identify bugs, improve performance, and keep the apps stable.
+We may collect crash and diagnostic data, using Firebase Crashlytics, to identify bugs, improve performance, and keep the apps stable.
 
 ---
 
@@ -122,7 +126,7 @@ We share limited data with third-party providers only for the following purposes
 
 We design our games to be appropriate for broad audiences, including family-friendly play contexts.
 
-Our apps are not directed to children under the age of 13.
+The Unashamed Games app is not directed to children under the age of 13.
 
 We do not knowingly collect personal information from children. If we become aware that such information has been collected, we will take steps to delete it.
 

@@ -1,0 +1,3 @@
+{%- comment -%} Sets `launched` from the launch switch in _config.yml. {%- endcomment -%}
+{%- assign launch = site.collections | where: "label", "launch" | first -%}
+{%- assign launched = launch.output -%}
