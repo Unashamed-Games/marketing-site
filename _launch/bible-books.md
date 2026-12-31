@@ -21,8 +21,8 @@ seo:
   <section class="hero" aria-labelledby="app-heading">
     <img class="app-icon" src="{{ app.icon_small }}" alt="" width="224" height="224" decoding="async">
     <p class="hero-kicker">Free on iPhone, iPad and Android</p>
-    <h1 id="app-heading">Learn all 66 books of the Bible, game by game</h1>
-    <p class="hero-lede">Learn their order, where each one belongs, and what each is about. A few books at a time, in short games for all ages.</p>
+    <h1 id="app-heading" class="hero-title-long">Learn all 66 books of the Bible, game by game</h1>
+    <p class="hero-lede hero-lede-wide">Learn their order, where each one belongs, and what each is about. A few books at a time, in short games for all ages.</p>
     <div class="hero-actions">
       {% include store-badges.html app=app %}
     </div>

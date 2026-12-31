@@ -188,6 +188,11 @@ body:has(.consent-banner:not([hidden])) {
   font-size: 1.04rem;
 }
 
+/* Slightly smaller, so a long headline fits on one line on wide screens. */
+.hero-title-long {
+  font-size: clamp(2rem, 5.8vw, 2.9rem);
+}
+
 /* Uses the full width, and avoids a last line of only a word or two. */
 .hero-lede-wide {
   max-width: none;
