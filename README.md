@@ -50,14 +50,14 @@ Then set `output: true` and check every download link on the live site.
 
 ## Brand Implementation Notes
 
-- This site follows the token system from `unashamed-games-ios/brand/BRAND.md`:
+- This site uses the family colors, set at the top of `assets/styles.css`:
   - `ink` `#111111`
   - `flame` `#D7262C`
   - `bone` `#F5F2EC`
   - `stone` `#2A2A2A`
 - Typography intent is implemented with an Inter-first local stack for body/UI and a condensed sans fallback stack for headings.
-- Current brand assets are PNG fallbacks sourced from `unashamed-games-ios/brand/marks` because SVG variants referenced in the brand sheet are not currently present in this repository state.
-- When SVG masters become available, replace PNG references in `assets/brand/` and keep the same class hooks.
+- The logo, wordmark and `AppIcon` files in `assets/brand/` are copies. The originals and the brand guide are kept in a separate private repository, so change them there first. The other files in that folder are made for this site.
+- There are no SVG masters yet. When they exist, replace the PNG and WebP references and keep the same class hooks.
 
 ## Local Development
 
