@@ -188,6 +188,12 @@ body:has(.consent-banner:not([hidden])) {
   font-size: 1.04rem;
 }
 
+/* Uses the full width, and avoids a last line of only a word or two. */
+.hero-lede-wide {
+  max-width: none;
+  text-wrap: pretty;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
