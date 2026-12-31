@@ -40,6 +40,7 @@ Before merging, so that the stores can review the policies:
 Before turning the switch on:
 
 - [ ] Every store listing is live
+- [ ] Biblica has confirmed that the home page may quote the NIV, and that the credit line is right (biblica.com/permissions)
 - [ ] `app_store_id` for Bible Books is filled in, and its `google_play_id` is final. Until then, its App Store button opens the developer page
 - [ ] The pictures in `assets/games/` show the new app, Chess and Mahjong Solitaire have a `shot`, and the welcome picture is back on the classic games page
 - [ ] The text about pictures on the Sudoku, Word Search, Checkers, Solitaire and Tic-Tac-Toe pages still matches them

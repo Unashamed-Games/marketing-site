@@ -501,6 +501,11 @@ body:has(.consent-banner:not([hidden])) {
   margin-bottom: 0;
 }
 
+.gospel .scripture-credit {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 .verse-ref {
   display: block;
   color: var(--muted);
