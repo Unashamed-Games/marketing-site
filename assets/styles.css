@@ -608,6 +608,16 @@ body:has(.consent-banner:not([hidden])) {
     gap: 1.5rem;
   }
 
+  /* Both cards share the same six rows, so their pictures and buttons line up. */
+  @supports (grid-template-rows: subgrid) {
+    .app-card {
+      display: grid;
+      grid-row: span 6;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+  }
+
   .shot-row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
