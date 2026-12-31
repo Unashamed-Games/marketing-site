@@ -56,7 +56,7 @@ Then set `output: true` and check every download link on the live site.
   - `bone` `#F5F2EC`
   - `stone` `#2A2A2A`
 - Typography intent is implemented with an Inter-first local stack for body/UI and a condensed sans fallback stack for headings.
-- The logo, wordmark and `AppIcon` files in `assets/brand/` are copies. The originals and the brand guide are kept in a separate private repository, so change them there first. The other files in that folder are made for this site.
+- `wordmark.webp` and `wordmark-black.png` in `assets/brand/` are copies. The originals and the brand guide are kept in a separate private repository, so change them there first. The other files in that folder are made for this site.
 - There are no SVG masters yet. When they exist, replace the PNG and WebP references and keep the same class hooks.
 
 ## Local Development
@@ -73,4 +73,4 @@ The consent banner and analytics only appear when `JEKYLL_ENV=production` is set
 ## Images
 
 - Home page and game page images live in `assets/games/` as 840px-wide WebP files.
-- `assets/screenshots/` holds the original captures for App Store use and is not published (see `exclude` in `_config.yml`).
+- The original captures are kept in the private brand repository, in `source/screenshots/`. Add only the resized copies here.
